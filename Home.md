@@ -9,7 +9,7 @@ These are an assortment of perl scripts that will generate highly curated meta-o
 The UMRAD databases are as universal as can be reliably made, drawn from dozens of public data repositories, and spanning all kingdoms of life.
 
 
-### Perl Script Order: see wiki for more details
+### Perl Script Order: see the other wiki page for details
 Get_BioCyc.pl 
 Get_Function_Names.pl
 Convert_BioCyc_Monomers.pl

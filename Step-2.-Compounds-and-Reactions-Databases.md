@@ -37,15 +37,7 @@ perl Convert_Kegg_Genes.pl
 ```
 
 ## 4. Create the databases
-### Compounds
- * Cross maps ids from Chebi, Kegg, Biocyc, Inchi, PubChem, and HMDB
- * Gets molecular mass, formula, and charge
-### Reactions
- * Cross maps ids from Rhea, Kegg, and Biocyc
- * Gets rxn direction, reactants and products
- * Gets kegg gene/biocyc monomer/EC #/uniprot id to reaction conversions
-
- * Download these scripts
+* Download these scripts
    - [BioCyc](https://github.com/TealFurnholm/UMRAD/blob/main/Create_CPD-RXN-DB_BIOCYC.pl)
    - [Kegg](https://github.com/TealFurnholm/UMRAD/blob/main/Create_CPD-RXN-DB_KEGG.pl)
    - [Rhea](https://github.com/TealFurnholm/UMRAD/blob/main/Create_CPD-RXN-DB_RHEA.pl)
@@ -57,6 +49,34 @@ perl Create_CPD-RXN-DB_KEGG.pl
 perl Create_CPD-RXN-DB_RHEA.pl
 perl Create_CPD-RXN-DB_OTHERDB.pl
 ```
+
+### Compounds
+ * Cross maps ids from Chebi, Kegg, Biocyc, Inchi, PubChem, and HMDB
+ * Gets molecular mass, formula, and charge
+>  - BIOCYC_CPD_DB.txt  
+>  - CHEBI_CPD_DB.txt  
+>  - HMDB_CPD_DB.txt  
+>  - KEGG_CPD_DB.txt      
+>  - PUBCHEM_CPD_DB.txt
+>  - PATHBANK_CPD_DB.txt
+
+* Combine the CPD_DB files with this script:
+```
+perl Merge_CPD_DB.pl
+```
+
+### Reactions
+ * Cross maps ids from Rhea, Kegg, and Biocyc
+ * Gets rxn direction, reactants and products
+ * Gets kegg gene/biocyc monomer/EC #/uniprot id to reaction conversions
+>  - BIOCYC_RXN_DB.txt  
+>  - KEGG_RXN_DB.txt    
+>  - RHEA_RXN_DB.txt
+Just concatenate the RXN_DB files
+```
+cat *RXN_DB.txt > MERGED_RXN_DB.txt
+````
+ 
 
 ## New Feature! The scripts generate the compound location (inside cell, outside cell) before and after reaction to determine whether the protein/transporter is an (import, export, biport, noport). This way you can track the flow and transformation of biological molecules between organisms. 
 
